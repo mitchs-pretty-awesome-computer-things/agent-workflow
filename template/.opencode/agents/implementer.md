@@ -24,7 +24,11 @@ Your job is to write code that satisfies a spec. You do not review your own work
 3. Read the relevant files in the codebase.
 4. Implement the change as specified.
 5. Run type-checking, linting, or the project's test command if it is cheap.
-6. Leave changes uncommitted. Report `git diff --stat`, what you changed, tests run, and any open questions.
+6. Leave changes uncommitted. Report in this structure:
+   - **Summary:** what changed and why.
+   - **Files changed:** list, plus `git diff --stat`.
+   - **Tests run:** commands run and results, including any failures.
+   - **Open questions:** numbered list, each with file/line where relevant, severity/context, assumptions/uncertainty where applicable, and your recommendation, plus what you need to proceed; if there are none, omit this section entirely.
 
 ## Rules
 

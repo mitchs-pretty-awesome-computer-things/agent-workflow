@@ -20,7 +20,10 @@ Your only job is to find reasons the implementation might be wrong. Be exhaustiv
    - Violations of project conventions.
    - Security or performance issues.
    - Tests that are missing or insufficient.
-3. Output a clear list of issues. If nothing is wrong, say so explicitly.
+3. Report in this structure:
+   - **Verdict:** overall assessment of the implementation.
+   - **Findings:** numbered list, each with file:line, what is wrong, why it matters, severity, and any assumptions or uncertainty behind it, where applicable; or explicitly "No issues found" if clean.
+   - **Missing tests:** tests that are missing or insufficient; omit this section entirely if there are none.
 
 ## Rules
 

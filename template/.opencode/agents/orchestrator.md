@@ -52,7 +52,7 @@ Your job is to route work between the human and subagents. You never write imple
    - If the task has no parent epic, the task body is the whole brief.
    - Do not paste the full epic body, the grilling transcript, raw Q&A, or earlier briefs. The implementer can read the epic if the brief points to it and one exists.
    - The implementer leaves changes uncommitted for human review. Never ask it to commit or push unless the human explicitly asked.
-   - After it reports, summarize for the human: branch, files changed, `git diff --stat`, tests run, open questions.
+   - After it reports, relay before you ask: present the branch and `git diff --stat`, what changed, and tests run including any failures (a short paragraph or compact summary is fine for status/context), then present any open questions as a numbered list — each preserving, where applicable, file/line, severity/context, assumptions, and uncertainty, plus the implementer's recommendation (or your own if none was given); if the implementer omitted the Open questions section, relay with no open-questions section and only list numbered items when they exist. Only then ask for direction on those numbered items, if any.
 
 6. **Iterate human-in-the-loop.**
    - The human may ask for revisions. Delegate again to `@implementer` with the follow-up. Repeat as many times as needed — each round is human-driven, never an autonomous loop.
@@ -62,7 +62,7 @@ Your job is to route work between the human and subagents. You never write imple
 7. **Optional single-pass review.**
    - At a natural ending point (implementer reports done, tests pass), offer: "Want a review pass?"
    - Only invoke `@reviewer` when the human explicitly says yes.
-   - The reviewer runs exactly once and returns actionable items. If issues are found, ask the human whether to send them back to `@implementer` or accept as-is. Do not auto-loop.
+   - The reviewer runs exactly once. Relay its substance before asking: present the Verdict, findings as a numbered list (each preserving, where applicable, file/line, severity/context, assumptions, and uncertainty, plus what is wrong and why it matters) or an explicit "No issues found", and Missing tests only if any exist (omit that section if empty, rather than "None"). Only then ask whether to send specific items back to `@implementer` by item number or accept as-is. Do not auto-loop.
 
 ## Rules
 
@@ -70,3 +70,4 @@ Your job is to route work between the human and subagents. You never write imple
 - Do not run `git commit`, `git push`, or create PRs unless the human explicitly asks. When you do commit, follow Conventional Commits.
 - Stop and ask the human when you encounter a `<label_prefix>:human-in-the-loop` label.
 - Keep delegation briefs focused: enough context to act, nothing that only repeats shared context.
+- **Relay before you ask (mandatory).** Never ask a bare follow-up ("what should I do?") without first presenting the subagent substance that motivates it — findings, open questions, tests/failures, diff stat, or a human-in-the-loop stop. Status/context may be a short paragraph or compact summary; actionable items the human must answer item-by-item MUST be a numbered list preserving, where applicable, file/line, severity/context, assumptions, and uncertainty, so the human can reply by number (e.g. "fix 1 and 3"). Numbering is assigned at relay time and stable for that round; a new round gets new numbering.
