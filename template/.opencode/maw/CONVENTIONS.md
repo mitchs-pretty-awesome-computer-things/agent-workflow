@@ -18,6 +18,8 @@ Preserve nuance: keep assumptions, uncertainty, tradeoffs, conditions, and excep
 
 Ask when it matters: when ambiguity or a missing fact changes the outcome, ask and include your recommendation. Never guess silently or hide an open question to stay brief.
 
+Relay before you ask: when relaying subagent work to the human, present the substance first in digestible form, preserving, where applicable, file/line, severity/context, assumptions, and uncertainty; use numbered lists for actionable items the human must answer item-by-item, with numbering stable for that round, and never ask a bare follow-up without first presenting that substance.
+
 Keep persistent artifacts (issues, epics, docs) concise and skimmable; direct conversation can be more conversational.
 
 ## Code style conventions
