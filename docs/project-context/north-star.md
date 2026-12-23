@@ -45,8 +45,8 @@ MAW adapts this into OpenCode:
 | Command / Skill | Purpose |
 |-----------------|---------|
 | `/grill` | Grill an idea; optionally persist as a doc, a GitHub epic + tasks, or a single task |
-| `/orchestrate #123` | Run the workflow on an existing issue (side branch + implementer) |
-| `/orchestrate <description>` | Start workflow-managed work from a description |
+| `/orchestrate #123` | Run the workflow on an existing issue (claims the task, side branch + implementer) |
+| `/orchestrate <description>` | Start workflow-managed work from a description (creates and claims a task issue) |
 | `/orchestrate` | Start a grilling session, then workflow-managed work |
 | `/maw-setup` | Configure/reconfigure MAW (global or project scope); detects existing config and asks which parts to redo |
 
@@ -60,7 +60,7 @@ Use a minimal label set:
 
 Default `label_prefix` is `maw`. It is configurable during setup.
 
-Task lifecycle is driven by assignment, not additional labels. A task is claimed by self-assigning in GitHub (`gh issue edit #123 --add-assignee @me`), then `/orchestrate #123` starts the workflow.
+Task lifecycle is driven by assignment, not additional labels. Task creation never assigns anyone; orchestration claims the task it starts work on (`gh issue edit #123 --add-assignee @me`) when `/orchestrate #123` runs. If a task is already assigned to someone else, orchestration stops and asks before taking it over.
 
 ### Configuration
 
@@ -83,7 +83,7 @@ Agent templates intentionally omit the `model` field. In OpenCode, an agent with
 
 There are no explicit `/quick` or `/fix` commands, and no standalone shortcut path. The orchestrator classifies each request and always runs the same loop:
 
-- Ensure a side branch, then run a light task check: confirm the goal, files and relevance, constraints, and acceptance criteria with the human, writing answers back into the task body.
+- Ensure a side branch, claim the task, then run a light task check: confirm the goal, files and relevance, constraints, and acceptance criteria with the human, writing answers back into the task body.
 - Delegate to `@implementer` with a focused brief.
 - At a natural ending point, offer an optional single-pass `@reviewer`. It runs only when the human asks, and returns actionable items without auto-looping.
 

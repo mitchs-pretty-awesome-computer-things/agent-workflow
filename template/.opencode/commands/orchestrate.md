@@ -1,5 +1,5 @@
 ---
-description: Start workflow-managed work. Accepts a GitHub issue, a description, or nothing. Thin router that ensures a side branch and delegates to the implementer.
+description: Start workflow-managed work. Accepts a GitHub issue, a description, or nothing. Thin router that claims the task, ensures a side branch, and delegates to the implementer.
 agent: orchestrator
 ---
 

@@ -120,4 +120,4 @@ A failure caused by an unsupported flag is not a partial failure: retry that sin
 - Create issues without the user having already confirmed the plan.
 - Force a single self-contained task into an epic. Use Mode B instead.
 - Create tasks out of dependency order. If the order is unclear, return to planning until it is clear.
-- Assign anyone by default.
+- Assign anyone by default. Tasks are created unassigned; orchestration claims a task when it starts work on it.

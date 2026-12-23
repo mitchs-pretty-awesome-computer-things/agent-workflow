@@ -47,12 +47,16 @@ When an agent encounters a task with this label, it must stop and ask the human 
 
 ## Claiming work
 
-In a team, a task is claimed by self-assigning the GitHub issue, then starting the workflow on it:
+A task is claimed by whoever starts workflow-managed work on it. Running `/orchestrate #<number>` self-assigns the task as part of orchestration:
 
 ```bash
 gh issue edit <number> --add-assignee @me
 ```
 
-Then run `/orchestrate #<number>`.
+Task creation never assigns anyone, so unassigned `<label_prefix>:task` issues are available work. Manual self-assignment is still valid for reserving a task before starting. If a task is already assigned to someone else, orchestration stops and asks before taking it over. If work stops before anything starts, unassign so the task returns to the pool:
+
+```bash
+gh issue edit <number> --remove-assignee @me
+```
 
 Agents looking for work query open, unassigned `<label_prefix>:task` issues.
