@@ -10,7 +10,7 @@ It combines:
 
 - **Grilling sessions** (inspired by [Matt Pocock's `/grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)) for exploring ideas. `/grill` uses an internal `grilling` skill that outputs a task breakdown (an epic with tasks, or a single task); confirmed plans persist via `github-persist-plan`.
 - **GitHub issue tracking** with a minimal label convention (`maw:epic`, `maw:task`).
-- **Thin orchestrator + implementer** for work: the human plans (native Plan mode), then `/orchestrate` routes to `@implementer` with the human in the loop. Optional single-pass `@reviewer`.
+- **Thin orchestrator + implementer** for work: the human plans (native Plan mode), then `/orchestrate` claims the task and routes to `@implementer` with the human in the loop. Optional single-pass `@reviewer`.
 
 ## Installation
 
@@ -67,8 +67,8 @@ Agent-facing shared conventions live in `.opencode/maw/CONVENTIONS.md`. Humans c
 | Entry point | Purpose |
 |-------------|---------|
 | `/grill` | Grill an idea; optionally persist as a doc, a GitHub epic + tasks, or a single task |
-| `/orchestrate #123` | Run the workflow on an existing issue (side branch + implementer) |
-| `/orchestrate <description>` | Start workflow-managed work from a description |
+| `/orchestrate #123` | Run the workflow on an existing issue (claims the task, side branch + implementer) |
+| `/orchestrate <description>` | Start workflow-managed work from a description (creates and claims a task issue) |
 | `/orchestrate` | Start a grilling session and then workflow-managed work |
 | `/maw-setup` | Configure or reconfigure MAW; detects existing config and asks which parts to redo |
 
@@ -94,25 +94,29 @@ MAW uses these labels by default:
 - `maw:task` — actionable piece of work that can be claimed and completed.
 - `maw:human-in-the-loop` — requires a human step (e.g., DB migration, third-party setup) before automation continues.
 
-Tasks are claimed by self-assigning in GitHub. Agents looking for work query open, unassigned `maw:task` issues.
+Tasks are claimed automatically when orchestration starts work on them, or manually by self-assigning in GitHub. Agents looking for work query open, unassigned `maw:task` issues.
 
 When an agent encounters a `maw:human-in-the-loop` issue, it stops and asks the human for the required action before proceeding.
 
 ## Claiming work
 
-In a team, claim a task by self-assigning the GitHub issue:
+Running the workflow claims the task. `/orchestrate #<number>` self-assigns the issue before any work starts:
 
 ```bash
 gh issue edit <number> --add-assignee @me
 ```
 
-Then run `/orchestrate #<number>` to start the workflow. If you are not working from an existing issue, use `/orchestrate <description>` instead.
+Manual self-assignment is still valid for reserving a task before starting.
+
+If you are not working from an existing issue, use `/orchestrate <description>`. Once the task is confirmed, orchestration creates a `maw:task` issue for it and claims it.
+
+If a task is already assigned to someone else, orchestration stops and asks before taking it over. If work stops before anything starts, it offers to unassign so the task returns to the unassigned pool.
 
 ## Agents
 
 | Agent | Role |
 |-------|------|
-| `orchestrator` | Thin human↔subagent router; ensures side branch, delegates, owns context. Never edits directly |
+| `orchestrator` | Thin human↔subagent router; claims the task, ensures side branch, delegates, owns context. Never edits directly |
 | `implementer` | Writes code from a spec; leaves changes uncommitted for human review |
 | `reviewer` | Opt-in single-pass adversarial review (human must request it) |
 
