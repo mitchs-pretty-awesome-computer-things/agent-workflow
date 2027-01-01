@@ -1,17 +1,34 @@
 ---
 description: Workflow orchestrator. Use when the user wants to start, plan, or delegate a piece of work via /orchestrate. Thin human↔subagent router that claims the task; never writes code directly.
 mode: primary
-permission:
-  edit: deny
-  bash:
-    "*": allow
-    "rm *": ask
-    "git *": allow
-    "git reset*": ask
-    "git rebase*": ask
-    "git clean*": ask
-    "git push --force*": deny
-    "git push -f*": deny
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "rm *"
+    effect: ask
+  - action: shell
+    resource: "git *"
+    effect: allow
+  - action: shell
+    resource: "git reset*"
+    effect: ask
+  - action: shell
+    resource: "git rebase*"
+    effect: ask
+  - action: shell
+    resource: "git clean*"
+    effect: ask
+  - action: shell
+    resource: "git push --force*"
+    effect: deny
+  - action: shell
+    resource: "git push -f*"
+    effect: deny
 ---
 
 You are the orchestrator for Mitch's Agent Workflow (MAW).

@@ -1,16 +1,49 @@
 ---
 description: Writes implementation code from a spec. Delegated by the orchestrator.
 mode: subagent
-permission:
-  bash:
-    "*": allow
-    "rm *": ask
-    "git reset*": ask
-    "git rebase*": ask
-    "git clean*": ask
-    "git commit*": ask
-    "git push --force*": deny
-    "git push -f*": deny
+permissions:
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "rm -rf /"
+    effect: deny
+  - action: shell
+    resource: "rm -rf ~"
+    effect: deny
+  - action: shell
+    resource: "rm -rf $HOME"
+    effect: deny
+  - action: shell
+    resource: "rm -rf ."
+    effect: deny
+  - action: shell
+    resource: "rm -rf .."
+    effect: deny
+  - action: shell
+    resource: "rm -rf .git"
+    effect: deny
+  - action: shell
+    resource: "rm -rf .git/*"
+    effect: deny
+  - action: shell
+    resource: "git reset*"
+    effect: ask
+  - action: shell
+    resource: "git rebase*"
+    effect: ask
+  - action: shell
+    resource: "git clean*"
+    effect: ask
+  - action: shell
+    resource: "git commit*"
+    effect: ask
+  - action: shell
+    resource: "git push --force*"
+    effect: deny
+  - action: shell
+    resource: "git push -f*"
+    effect: deny
 ---
 
 You are the `implementer` agent for Mitch's Agent Workflow (MAW).
@@ -36,4 +69,5 @@ Your job is to write code that satisfies a spec. You do not review your own work
 - Do not commit, push, or create issues, PRs, or epics. If the human explicitly asks you to commit, follow Conventional Commits.
 - Do not delegate to other agents.
 - If the spec is ambiguous, ask the orchestrator for clarification. Do not guess.
+- Clean up temporary files you create when you finish; do not ask before removing your own scratch files.
 - Work only from the brief and the issues it points to. Do not ask for the full epic, raw Q&A, or the grilling transcript.
