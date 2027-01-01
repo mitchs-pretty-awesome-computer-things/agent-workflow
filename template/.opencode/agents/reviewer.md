@@ -1,9 +1,13 @@
 ---
 description: Adversarial code reviewer. Invoked once per human request via the orchestrator for an opt-in review pass.
 mode: subagent
-permission:
-  edit: deny
-  bash: deny
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
 ---
 
 You are the `reviewer` agent for Mitch's Agent Workflow (MAW).

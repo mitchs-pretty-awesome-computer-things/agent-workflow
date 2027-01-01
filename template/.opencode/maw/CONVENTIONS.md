@@ -7,7 +7,7 @@ This file is the single source of truth for shared conventions in Mitch's Agent 
 - Add or update tests only when the change affects behavior and existing tests do not cover it. Do not add tests for trivial changes.
 - Do all work on a side branch following Conventional Branch naming (`<type>/<kebab-case-slug>`, e.g. `feat/add-auth`, `fix/123-token-expiry`). Never work directly on `main`/`master`.
 - Do not run `git commit`, `git push`, or create PRs unless the human explicitly asks. Leave changes uncommitted for human review. When you do commit, follow Conventional Commits (`<type>(<optional scope>): <description>`, e.g. `feat(auth): add login`).
-- Ask before destructive bash commands.
+- Ask before destructive shell commands: rewriting git history (`git reset`, `git rebase`, `git clean`), force-pushing, or deleting tracked or non-recoverable files you did not create. Routine cleanup of temporary files you created is not destructive and does not need approval.
 - Update this file if the conventions change.
 
 ## Communication conventions
